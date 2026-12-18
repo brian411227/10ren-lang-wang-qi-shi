@@ -119,8 +119,9 @@ export function App() {
         <header className="py-4">
           <h1 className="mb-1.5 text-[22px] font-bold leading-snug">🐺 10人局 狼王騎士</h1>
           <p className="text-[13px] leading-relaxed text-[#9aa6bd]">
-            固定 10 人局：1 狼王、2 小狼、預言家、女巫、獵人、騎士、3 平民，不用事前填誰是誰。
-            發牌後天黑，第一晚逐一喊角色睜眼辨認（騎士最後），紀錄板自動填入、剩下自動平民；之後照台詞唸、按「確定」一步一步帶就好。
+            配置：1 狼王、2 小狼、預言家、女巫、獵人、騎士、3 平民。<br />
+            狼王：隨時可以自爆。<br />
+            騎士：白天發言階段可驗證場上任一玩家的身分。
           </p>
         </header>
 
