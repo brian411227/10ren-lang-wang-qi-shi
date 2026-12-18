@@ -1,0 +1,246 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+}
+
+/* 狼人殺是夜晚牌桌主題：固定深色，不跟系統亮色走 */
+:root {
+  color-scheme: dark;
+  --bg: #12151c;
+  --surface: #1c212b;
+  --text: #eef2f7;
+  --dim: #9aa6bd;
+  --border: #2d3546;
+  --accent: #2563eb;
+  --on-accent: #ffffff;
+  --radius: 12px;
+  --space-surface: var(--surface);
+  --space-surface-alt: #151922;
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+body {
+  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.5rem;
+  }
+}
+
+/* ---- 共用元件（沿用主持人熟悉的深色控制台樣式） ---- */
+.panel {
+  background: #1c212b;
+  border: 1px solid #2d3546;
+  border-radius: 12px;
+  padding: 16px;
+  min-width: 0;
+}
+.panel h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #7cc4fa;
+}
+.field {
+  background: #262d3b;
+  color: #eef2f7;
+  border: 1px solid #3b465c;
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 14px;
+  min-width: 0;
+}
+.field:focus-visible, .btn:focus-visible, .chip:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 2px;
+}
+.btn {
+  background: #262d3b;
+  color: #eef2f7;
+  border: 1px solid #3b465c;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn:hover { background: #323c4f; }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn:disabled:hover { background: #262d3b; }
+.btn-primary {
+  background: #2563eb;
+  border-color: #3b82f6;
+  font-weight: 700;
+  color: #fff;
+}
+.btn-primary:hover { background: #1d4ed8; }
+.btn-primary:disabled:hover { background: #2563eb; }
+.btn-small {
+  padding: 6px 10px;
+  font-size: 13px;
+  min-height: 38px;
+}
+
+/* 玩家卡片（紀錄板純顯示）：名稱置中上排、角色下排；生死用背景色，存活綠、出局淡紅 */
+.player-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  background: #166534;
+  border: 1px solid #22c55e;
+  padding: 10px 8px;
+  border-radius: 8px;
+  min-width: 0;
+  color: #f0fdf4;
+  text-align: center;
+}
+.player-item.dead {
+  background: #f3b8bc;
+  border-color: #f87171;
+  color: #7f1d1d;
+}
+.player-item .player-name {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.player-item .player-role {
+  font-size: 14px;
+  font-weight: 700;
+  color: #bbf7d0;
+  line-height: 1.35;
+}
+.player-item .player-role.unknown {
+  color: #86c79b;
+  font-weight: 400;
+}
+.player-item.dead .player-role { color: #991b1b; }
+.player-item.dead .player-role.unknown { color: #b4534f; }
+/* 狀態顯示 pill（紀錄板只顯示，不可按） */
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  background: #262d3b;
+  color: #9aa6bd;
+  border: 1px solid #3b465c;
+}
+.status-pill.on {
+  background: #059669;
+  border-color: #10b981;
+  color: #fff;
+  font-weight: 700;
+}
+
+/* 流程 */
+.progress-step {
+  font-size: 12px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #151922;
+  border: 1px solid #283040;
+  color: #7d8aa3;
+  white-space: nowrap;
+}
+.progress-step.done { color: #6ee7b7; border-color: #065f46; }
+.progress-step.now {
+  background: #059669;
+  border-color: #10b981;
+  color: #fff;
+  font-weight: 700;
+}
+.progress-step.special-now {
+  background: #d97706;
+  border-color: #fbbf24;
+  color: #fff;
+  font-weight: 700;
+}
+.script-box {
+  background: #141821;
+  border-left: 4px solid #38bdf8;
+  border-radius: 8px;
+  padding: 14px;
+  line-height: 1.7;
+}
+.rule-box {
+  background: #241d14;
+  border-left: 4px solid #f59e0b;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #fde68a;
+}
+.action-box {
+  background: #151922;
+  border: 1px solid #283040;
+  border-radius: 8px;
+  padding: 12px;
+}
+.chip {
+  min-height: 44px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  font-size: 14px;
+  background: #262d3b;
+  color: #eef2f7;
+  border: 1px solid #3b465c;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.chip:hover { background: #323c4f; }
+.chip:disabled { opacity: 0.45; cursor: not-allowed; }
+.chip:disabled:hover { background: #262d3b; }
+.chip .chip-role { color: #9aa6bd; font-size: 12px; margin-left: 5px; }
+.chip.selected {
+  background: #2563eb;
+  border-color: #60a5fa;
+  color: #fff;
+  font-weight: 700;
+}
+.chip.selected .chip-role { color: #bfdbfe; }
+.chip.danger.selected { background: #b91c1c; border-color: #f87171; }
+.result-line { margin-top: 12px; font-size: 15px; line-height: 1.7; }
+.result-line .wolf { color: #fda4af; font-weight: 700; }
+.result-line .good { color: #6ee7b7; font-weight: 700; }
+.hint-line { margin-top: 10px; font-size: 13px; color: #9aa6bd; line-height: 1.6; }
+.gameover-box {
+  background: #17251c;
+  border: 1px solid #065f46;
+  border-radius: 8px;
+  padding: 18px 14px;
+  text-align: center;
+  line-height: 1.7;
+}
+.custom-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: #0c1220;
+  background: #38bdf8;
+  border-radius: 999px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
