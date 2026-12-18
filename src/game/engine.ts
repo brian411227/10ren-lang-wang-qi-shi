@@ -114,7 +114,7 @@ export function hasDeathTrigger(g: GameState, deaths: Death[]): boolean {
     const p = byId(g, d.id);
     if (!p || !p.alive) return false;
     if (p.role === "獵人" && d.cause !== "poison") return true;
-    if (p.role === "狼王" && ["vote", "knight", "hunter"].includes(d.cause)) return true;
+    if (p.role === "狼王" && ["vote", "knight", "hunter", "wolf"].includes(d.cause)) return true;
     return false;
   });
 }
@@ -127,7 +127,7 @@ function applyDeaths(g: GameState, deaths: Death[], timing: "night" | "day") {
     if (p.role === "獵人" && d.cause !== "poison") {
       g.triggerQueue.push({ type: "hunter_shot", playerId: p.id, isNight: timing === "night" });
     }
-    if (p.role === "狼王" && ["vote", "knight", "hunter"].includes(d.cause)) {
+    if (p.role === "狼王" && ["vote", "knight", "hunter", "wolf"].includes(d.cause)) {
       g.triggerQueue.push({ type: "wolf_king_take", playerId: p.id, isNight: timing === "night" });
     }
   }
